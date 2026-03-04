@@ -42,9 +42,9 @@ setInterval(() => {
     showSlide(currentSlide);
 }, 5000);
 
-// Start Design button - redirects to 3D room designer
+// Start Design button - redirects to SMART room designer
 function startDesign() {
-    window.location.href = 'room-designer.html';
+    window.location.href = 'room-designer-new.html';
 }
 
 // Smooth scroll for navigation links

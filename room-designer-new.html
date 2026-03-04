@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Room Designer - Vaarana Origins</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="room-designer-new.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <a href="interiors-new.html" class="home-btn" title="Back to Home">
+                        <i class="fas fa-home"></i>
+                    </a>
+                    <div>
+                        <h1>Vaarana Origins</h1>
+                        <p class="tagline">Smart Room Designer</p>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="interiors-new.html">Home</a></li>
+                    <li><a href="#" class="active">Designer</a></li>
+                    <li><a href="interiors-new.html#contact">Contact</a></li>
+                </ul>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/vaaranaorigins.byadvis" target="_blank" class="social-btn instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" id="whatsapp-btn" class="social-btn whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">Room Type</div>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">Your Needs</div>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">Choose Style</div>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="4">
+                <div class="step-number">4</div>
+                <div class="step-label">Customize</div>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="5">
+                <div class="step-number">5</div>
+                <div class="step-label">Materials</div>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="6">
+                <div class="step-number">6</div>
+                <div class="step-label">Summary</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Designer Container -->
+    <main class="designer-main">
+        <div class="container">
+            
+            <!-- STEP 1: Room Type Selection -->
+            <div class="wizard-step active" id="step1">
+                <div class="step-header">
+                    <h2><i class="fas fa-home"></i> Select Your Room Type</h2>
+                    <p>Choose the room you want to design</p>
+                </div>
+
+                <div class="room-type-grid">
+                    <div class="room-type-card" data-room="kitchen" onclick="selectRoomType('kitchen')">
+                        <div class="room-icon">🍳</div>
+                        <h3>Kitchen</h3>
+                        <p>Modular kitchens, cabinets, appliances</p>
+                        <div class="card-badge">Most Popular</div>
+                    </div>
+
+                    <div class="room-type-card" data-room="bedroom" onclick="selectRoomType('bedroom')">
+                        <div class="room-icon">🛏️</div>
+                        <h3>Bedroom</h3>
+                        <p>Wardrobes, beds, storage solutions</p>
+                    </div>
+
+                    <div class="room-type-card" data-room="living" onclick="selectRoomType('living')">
+                        <div class="room-icon">🛋️</div>
+                        <h3>Living Room</h3>
+                        <p>TV units, sofas, entertainment centers</p>
+                    </div>
+
+                    <div class="room-type-card" data-room="bathroom" onclick="selectRoomType('bathroom')">
+                        <div class="room-icon">🚿</div>
+                        <h3>Bathroom</h3>
+                        <p>Vanities, fixtures, storage</p>
+                    </div>
+
+                    <div class="room-type-card" data-room="study" onclick="selectRoomType('study')">
+                        <div class="room-icon">📚</div>
+                        <h3>Study Room</h3>
+                        <p>Desks, bookshelves, work stations</p>
+                    </div>
+
+                    <div class="room-type-card" data-room="dining" onclick="selectRoomType('dining')">
+                        <div class="room-icon">🍽️</div>
+                        <h3>Dining Room</h3>
+                        <p>Tables, chairs, display units</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Smart Quiz -->
+            <div class="wizard-step" id="step2">
+                <div class="step-header">
+                    <h2><i class="fas fa-clipboard-question"></i> Tell Us About Your Needs</h2>
+                    <p>Help us understand your requirements better</p>
+                </div>
+
+                <div class="quiz-container" id="quizContainer">
+                    <!-- Quiz questions will be loaded dynamically -->
+                </div>
+
+                <div class="wizard-navigation">
+                    <button class="btn-secondary" onclick="previousStep()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button class="btn-primary" onclick="nextStep()" id="quizNextBtn" disabled>
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Template Selection -->
+            <div class="wizard-step" id="step3">
+                <div class="step-header">
+                    <h2><i class="fas fa-palette"></i> Choose Your Design Style</h2>
+                    <p>Based on your preferences, we recommend these layouts</p>
+                </div>
+
+                <div class="templates-grid" id="templatesGrid">
+                    <!-- Templates will be loaded dynamically -->
+                </div>
+
+                <div class="wizard-navigation">
+                    <button class="btn-secondary" onclick="previousStep()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button class="btn-primary" onclick="nextStep()" id="templateNextBtn" disabled>
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 4: Customize Design -->
+            <div class="wizard-step" id="step4">
+                <div class="step-header">
+                    <h2><i class="fas fa-sliders-h"></i> Customize Your Design</h2>
+                    <p>Add or remove elements, adjust sizes and positions</p>
+                </div>
+
+                <div class="customize-container">
+                    <div class="customize-sidebar">
+                        <h3><i class="fas fa-ruler"></i> Room Dimensions</h3>
+                        <div class="dimension-inputs">
+                            <div class="input-group">
+                                <label>Length (feet)</label>
+                                <input type="number" id="roomLength" min="6" max="30" value="12" onchange="updateRoomSize()">
+                            </div>
+                            <div class="input-group">
+                                <label>Width (feet)</label>
+                                <input type="number" id="roomWidth" min="6" max="30" value="10" onchange="updateRoomSize()">
+                            </div>
+                            <div class="input-group">
+                                <label>Height (feet)</label>
+                                <input type="number" id="roomHeight" min="8" max="14" value="10" onchange="updateRoomSize()">
+                            </div>
+                        </div>
+
+                        <h3><i class="fas fa-cubes"></i> Add Elements</h3>
+                        <div class="elements-list" id="elementsList">
+                            <!-- Elements will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="design-preview">
+                        <div class="preview-header">
+                            <h3 id="previewTitle">Your Kitchen Design</h3>
+                            <div class="view-controls">
+                                <button class="view-btn active" data-view="2d" onclick="switchView('2d')">
+                                    <i class="fas fa-th"></i> 2D
+                                </button>
+                                <button class="view-btn" data-view="3d" onclick="switchView('3d')">
+                                    <i class="fas fa-cube"></i> 3D View
+                                </button>
+                            </div>
+                        </div>
+                        <div class="preview-canvas" id="previewCanvas">
+                            <div id="designVisualization">
+                                <!-- Visual representation of the room -->
+                            </div>
+                        </div>
+                        <div class="selected-items-list" id="selectedItemsList">
+                            <h4>Selected Items:</h4>
+                            <ul id="itemsList"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wizard-navigation">
+                    <button class="btn-secondary" onclick="previousStep()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button class="btn-primary" onclick="nextStep()">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 5: Materials & Finishes -->
+            <div class="wizard-step" id="step5">
+                <div class="step-header">
+                    <h2><i class="fas fa-layer-group"></i> Select Materials & Finishes</h2>
+                    <p>Choose the materials and finishes for your design</p>
+                </div>
+
+                <div class="materials-container" id="materialsContainer">
+                    <!-- Materials will be loaded dynamically -->
+                </div>
+
+                <div class="wizard-navigation">
+                    <button class="btn-secondary" onclick="previousStep()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button class="btn-primary" onclick="nextStep()">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 6: Summary & Quote -->
+            <div class="wizard-step" id="step6">
+                <div class="step-header">
+                    <h2><i class="fas fa-check-circle"></i> Your Design Summary</h2>
+                    <p>Review your selections and get an instant quote</p>
+                </div>
+
+                <div class="summary-container">
+                    <div class="summary-visual">
+                        <h3>Design Preview</h3>
+                        <div id="finalPreview" class="final-preview-box">
+                            <!-- Final visualization -->
+                        </div>
+                    </div>
+
+                    <div class="summary-details">
+                        <div class="summary-section">
+                            <h3><i class="fas fa-home"></i> Room Details</h3>
+                            <div id="roomDetailsSummary"></div>
+                        </div>
+
+                        <div class="summary-section">
+                            <h3><i class="fas fa-couch"></i> Selected Items</h3>
+                            <div id="itemsSummary"></div>
+                        </div>
+
+                        <div class="summary-section">
+                            <h3><i class="fas fa-paint-brush"></i> Materials</h3>
+                            <div id="materialsSummary"></div>
+                        </div>
+
+                        <div class="summary-section price-estimate">
+                            <h3><i class="fas fa-rupee-sign"></i> Estimated Budget</h3>
+                            <div class="price-range" id="priceEstimate">
+                                <div class="price-label">Starting from</div>
+                                <div class="price-amount">₹ 0</div>
+                                <div class="price-note">*Final pricing may vary based on actual measurements and materials</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="final-actions">
+                    <button class="btn-secondary" onclick="previousStep()">
+                        <i class="fas fa-arrow-left"></i> Back to Edit
+                    </button>
+                    <button class="btn-download" onclick="downloadDesign()">
+                        <i class="fas fa-download"></i> Download Design
+                    </button>
+                    <button class="btn-whatsapp" onclick="getDetailedQuote()">
+                        <i class="fab fa-whatsapp"></i> Get Detailed Quote via WhatsApp
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Vaarana Origins</h3>
+                    <p>Transform your house into your dream home with our smart room designer.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="interiors-new.html">Home</a></li>
+                        <li><a href="interiors-new.html#what-we-do">Services</a></li>
+                        <li><a href="interiors-new.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/vaaranaorigins.byadvis" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" id="footer-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Vaarana Origins. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="room-designer-wizard.js"></script>
+</body>
+</html>

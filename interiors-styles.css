@@ -10,13 +10,15 @@
 }
 
 :root {
-    --primary-color: #2C7A7B;
-    --secondary-color: #38B2AC;
-    --accent-color: #4FD1C5;
-    --dark-color: #2C3E50;
-    --light-gray: #ECF0F1;
+    --primary-color: #8D7B68;      /* Warm Taupe - Professional */
+    --secondary-color: #A4907C;    /* Sandy Brown - Warm accent */
+    --accent-color: #C8B8A8;       /* Light Taupe - Highlights */
+    --dark-color: #3E3E3E;         /* Charcoal - Text */
+    --light-gray: #E8E3DF;         /* Warm light gray */
     --white: #FFFFFF;
-    --success-green: #27AE60;
+    --success-green: #7A9D7E;      /* Muted green for success */
+    --gold-accent: #C89F5D;        /* Gold for premium touches */
+    --warm-bg: #F5F1ED;            /* Warm white background */
 }
 
 body {
@@ -172,7 +174,7 @@ header {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(44, 122, 123, 0.85), rgba(56, 178, 172, 0.85));
+    background: linear-gradient(135deg, rgba(141, 123, 104, 0.85), rgba(164, 144, 124, 0.85));
 }
 
 .hero-content-center {

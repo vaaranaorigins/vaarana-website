@@ -5,11 +5,11 @@
 }
 
 :root {
-    --interior-color: #2C7A7B;
-    --wooden-color: #8B4513;
-    --gold: #FFD700;
+    --interior-color: #8D7B68;     /* Warm Taupe for interiors */
+    --wooden-color: #8B4513;       /* Keep brown for wooden items */
+    --gold: #C89F5D;               /* Warm gold */
     --white: #FFFFFF;
-    --dark: #2C2C2C;
+    --dark: #3E3E3E;
 }
 
 body {

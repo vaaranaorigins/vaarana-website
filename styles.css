@@ -5,14 +5,14 @@
 }
 
 :root {
-    --primary-color: #2C7A7B;
-    --secondary-color: #38B2AC;
-    --accent-color: #4FD1C5;
-    --dark-color: #2C3E50;
-    --light-color: #E6FFFA;
+    --primary-color: #8D7B68;      /* Warm Taupe */
+    --secondary-color: #A4907C;    /* Sandy Brown */
+    --accent-color: #C8B8A8;       /* Light Taupe */
+    --dark-color: #3E3E3E;         /* Charcoal */
+    --light-color: #F5F1ED;        /* Warm White */
     --white: #FFFFFF;
-    --gray: #718096;
-    --light-gray: #F7FAFC;
+    --gray: #6B6B6B;
+    --light-gray: #E8E3DF;
 }
 
 body {

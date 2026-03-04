@@ -1,0 +1,798 @@
+/* ========================================
+   SMART ROOM DESIGNER - WIZARD STYLE
+   Professional Interior Design Interface
+   ======================================== */
+
+/* Progress Bar */
+.progress-container {
+    background: var(--white);
+    padding: 2rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 70px;
+    z-index: 100;
+}
+
+.progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--light-gray);
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+}
+
+.progress-step.active .step-number {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    box-shadow: 0 5px 15px rgba(141, 123, 104, 0.3);
+}
+
+.progress-step.completed .step-number {
+    background: var(--success-green);
+    color: var(--white);
+}
+
+.progress-step.completed .step-number::before {
+    content: '✓';
+}
+
+.step-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gray);
+    text-align: center;
+}
+
+.progress-step.active .step-label {
+    color: var(--primary-color);
+}
+
+.progress-line {
+    flex: 1;
+    height: 3px;
+    background: var(--light-gray);
+    margin: 0 1rem;
+    margin-bottom: 2rem;
+}
+
+.progress-step.active ~ .progress-line {
+    background: var(--light-gray);
+}
+
+.progress-step.completed + .progress-line {
+    background: var(--success-green);
+}
+
+/* Main Designer */
+.designer-main {
+    background: var(--warm-bg, #F5F1ED);
+    min-height: calc(100vh - 200px);
+    padding: 4rem 0;
+}
+
+/* Wizard Steps */
+.wizard-step {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.wizard-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.step-header h2 {
+    font-size: 2.5rem;
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.step-header p {
+    font-size: 1.2rem;
+    color: var(--gray);
+}
+
+/* STEP 1: Room Type Selection */
+.room-type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.room-type-card {
+    background: var(--white);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s;
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.room-type-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+}
+
+.room-type-card:hover::before {
+    transform: scaleX(1);
+}
+
+.room-type-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    border-color: var(--accent-color);
+}
+
+.room-type-card.selected {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, rgba(141, 123, 104, 0.05), rgba(164, 144, 124, 0.05));
+    box-shadow: 0 15px 40px rgba(141, 123, 104, 0.2);
+}
+
+.room-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    filter: grayscale(0.3);
+    transition: all 0.3s;
+}
+
+.room-type-card:hover .room-icon {
+    filter: grayscale(0);
+    transform: scale(1.1);
+}
+
+.room-type-card h3 {
+    font-size: 1.8rem;
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+}
+
+.room-type-card p {
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+.card-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--gold-accent, #C89F5D);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* STEP 2: Quiz */
+.quiz-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.quiz-question {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.question-number {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.question-text {
+    font-size: 1.5rem;
+    color: var(--dark-color);
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.quiz-option {
+    background: var(--light-gray);
+    padding: 1.5rem;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 3px solid transparent;
+    text-align: center;
+}
+
+.quiz-option:hover {
+    background: var(--accent-color);
+    transform: translateY(-5px);
+}
+
+.quiz-option.selected {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    border-color: var(--secondary-color);
+    box-shadow: 0 10px 25px rgba(141, 123, 104, 0.3);
+}
+
+.quiz-option i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* STEP 3: Templates */
+.templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.template-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s;
+    border: 3px solid transparent;
+}
+
+.template-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.template-card.selected {
+    border-color: var(--primary-color);
+    box-shadow: 0 15px 40px rgba(141, 123, 104, 0.3);
+}
+
+.template-image {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(135deg, var(--accent-color), var(--light-gray));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+}
+
+.template-recommended {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--gold-accent, #C89F5D);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.template-info {
+    padding: 2rem;
+}
+
+.template-info h3 {
+    font-size: 1.5rem;
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+}
+
+.template-info p {
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+}
+
+.template-features {
+    list-style: none;
+}
+
+.template-features li {
+    padding: 0.5rem 0;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.template-features li::before {
+    content: '✓';
+    color: var(--success-green);
+    font-weight: 700;
+}
+
+/* STEP 4: Customize */
+.customize-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 2rem;
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.customize-sidebar {
+    background: var(--light-gray);
+    padding: 2rem;
+    border-radius: 15px;
+    max-height: 700px;
+    overflow-y: auto;
+}
+
+.customize-sidebar h3 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dimension-inputs {
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    margin-bottom: 1rem;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--accent-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(141, 123, 104, 0.1);
+}
+
+.elements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.element-item {
+    background: var(--white);
+    padding: 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.element-item:hover {
+    border-color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.element-item.added {
+    background: linear-gradient(135deg, rgba(141, 123, 104, 0.1), rgba(164, 144, 124, 0.1));
+    border-color: var(--success-green);
+}
+
+.element-icon {
+    font-size: 1.5rem;
+}
+
+.element-name {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.design-preview {
+    background: var(--light-gray);
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.preview-header h3 {
+    color: var(--dark-color);
+    font-size: 1.5rem;
+}
+
+.view-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.view-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--accent-color);
+    background: var(--white);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.view-btn.active {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    border-color: var(--secondary-color);
+}
+
+.preview-canvas {
+    background: var(--white);
+    border-radius: 15px;
+    min-height: 450px;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    position: relative;
+}
+
+#designVisualization {
+    width: 100%;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray);
+    font-size: 1.2rem;
+}
+
+.selected-items-list {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+.selected-items-list h4 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.selected-items-list ul {
+    list-style: none;
+}
+
+.selected-items-list li {
+    padding: 0.75rem;
+    background: var(--light-gray);
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.remove-item {
+    color: #D32F2F;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* STEP 5: Materials */
+.materials-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.material-category {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.material-category h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.material-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.material-option {
+    background: var(--light-gray);
+    padding: 1.5rem;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 3px solid transparent;
+    text-align: center;
+}
+
+.material-option:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.material-option.selected {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    border-color: var(--secondary-color);
+}
+
+.material-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.material-name {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.material-description {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* STEP 6: Summary */
+.summary-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.summary-visual,
+.summary-details {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.summary-visual h3,
+.summary-details h3 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.final-preview-box {
+    background: var(--light-gray);
+    border-radius: 15px;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+}
+
+.summary-section {
+    padding: 1.5rem 0;
+    border-bottom: 2px solid var(--light-gray);
+}
+
+.summary-section:last-child {
+    border-bottom: none;
+}
+
+.price-estimate {
+    background: linear-gradient(135deg, rgba(141, 123, 104, 0.1), rgba(164, 144, 124, 0.1));
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.price-label {
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.price-amount {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.price-note {
+    font-size: 0.85rem;
+    color: var(--gray);
+    font-style: italic;
+}
+
+.final-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+}
+
+/* Navigation Buttons */
+.wizard-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--light-gray);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-whatsapp,
+.btn-download {
+    padding: 1.25rem 3rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(141, 123, 104, 0.3);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-whatsapp {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: var(--white);
+}
+
+.btn-whatsapp:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+}
+
+.btn-download {
+    background: linear-gradient(135deg, #5E72E4, #825EE4);
+    color: var(--white);
+}
+
+.btn-download:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(94, 114, 228, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .progress-bar {
+        overflow-x: auto;
+        padding: 0 1rem;
+    }
+
+    .step-label {
+        font-size: 0.75rem;
+    }
+
+    .customize-container,
+    .summary-container {
+        grid-template-columns: 1fr;
+    }
+
+    .room-type-grid,
+    .templates-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .final-actions {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-whatsapp,
+    .btn-download {
+        width: 100%;
+        justify-content: center;
+    }
+}
