@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Interiors - Vaarana Origins</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="visual-designer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html" class="home-btn" title="Back to Home">
+                        <i class="fas fa-home"></i>
+                    </a>
+                    <div>
+                        <h1>Vaarana Origins</h1>
+                        <p class="tagline">Complete Home Interior Solutions</p>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#gallery">Portfolio</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/vaaranaorigins.byadvis" target="_blank" class="instagram-btn">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" id="whatsapp-btn" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>🏠 Transform Your Space 🎨</h2>
+            <p>Complete interior design solutions for your <strong>dream home</strong></p>
+            <div class="hero-features">
+                <div class="feature-badge">
+                    <i class="fas fa-pencil-ruler"></i>
+                    <span>Custom Design</span>
+                </div>
+                <div class="feature-badge">
+                    <i class="fas fa-couch"></i>
+                    <span>Quality Furniture</span>
+                </div>
+                <div class="feature-badge">
+                    <i class="fas fa-palette"></i>
+                    <span>Expert Consultation</span>
+                </div>
+            </div>
+            <a href="#gallery" class="cta-btn">✨ View Our Work ✨</a>
+        </div>
+    </section>
+
+    <!-- Room Selection Section -->
+    <section class="search-section">
+        <div class="container">
+            <h2 class="section-title">Visual Room Designer</h2>
+            <p class="section-subtitle">Drag and drop items to design your space</p>
+            <div class="room-selector">
+                <button class="room-btn active" onclick="selectRoom('kitchen')">
+                    <i class="fas fa-utensils"></i>
+                    <span>Kitchen</span>
+                </button>
+                <button class="room-btn" onclick="selectRoom('bedroom')">
+                    <i class="fas fa-bed"></i>
+                    <span>Bedroom</span>
+                </button>
+                <button class="room-btn" onclick="selectRoom('bathroom')">
+                    <i class="fas fa-bath"></i>
+                    <span>Bathroom</span>
+                </button>
+                <button class="room-btn" onclick="selectRoom('living')">
+                    <i class="fas fa-couch"></i>
+                    <span>Living Room</span>
+                </button>
+                <button class="room-btn" onclick="selectRoom('study')">
+                    <i class="fas fa-book"></i>
+                    <span>Study Room</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Drag-Drop Designer Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container-fluid">
+            <div class="designer-layout">
+                <!-- LEFT: Objects Library / Elements -->
+                <div class="objects-library">
+                    <div class="library-header">
+                        <h3><i class="fas fa-cubes"></i> Design Elements</h3>
+                        <input type="text" class="library-search" placeholder="Search items..." onkeyup="searchLibrary(this.value)">
+                    </div>
+
+                    <div class="library-categories" id="libraryCategories">
+                        <!-- Categories will be loaded dynamically based on room -->
+                    </div>
+                </div>
+
+                <!-- RIGHT: Design Canvas -->
+                <div class="design-canvas-area">
+                    <div class="canvas-header">
+                        <div class="canvas-info">
+                            <h3 id="roomTitle"><i class="fas fa-utensils"></i> Kitchen Design</h3>
+                            <div class="canvas-dimensions">
+                                <label>Room Size:</label>
+                                <input type="number" id="canvasWidth" value="12" min="6" max="30" onchange="updateCanvasSize()"> ft ×
+                                <input type="number" id="canvasHeight" value="10" min="6" max="30" onchange="updateCanvasSize()"> ft
+                            </div>
+                        </div>
+                        <div class="canvas-controls">
+                            <button class="btn-control" onclick="clearCanvas()" title="Clear All">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                            <button class="btn-control" onclick="undoLast()" title="Undo">
+                                <i class="fas fa-undo"></i> Undo
+                            </button>
+                            <button class="btn-control primary" onclick="saveDesign()" title="Save Design">
+                                <i class="fas fa-save"></i> Save
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="canvas-container" id="designCanvas" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <div class="canvas-grid"></div>
+                        <div class="canvas-items" id="canvasItems">
+                            <!-- Dropped items will appear here -->
+                        </div>
+                        <div class="canvas-placeholder">
+                            <i class="fas fa-hand-pointer"></i>
+                            <p>👈 Drag items from the left panel and drop them here</p>
+                            <small>Click on placed items to customize color and size</small>
+                        </div>
+                    </div>
+
+                    <div class="canvas-footer">
+                        <button class="btn-materials" onclick="openMaterialSelector()">
+                            <i class="fas fa-layer-group"></i> Select Materials & Finishes
+                        </button>
+                        <button class="btn-get-quote-large" onclick="getQuote()">
+                            <i class="fab fa-whatsapp"></i> Get Quote for This Design
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Material Selection Modal -->
+    <div id="materialModal" class="modal">
+        <div class="modal-content material-modal">
+            <span class="close" onclick="closeMaterialSelector()">&times;</span>
+            <h2><i class="fas fa-layer-group"></i> Select Materials & Finishes</h2>
+            <p class="modal-subtitle">Choose materials for your design elements</p>
+
+            <div class="materials-grid" id="materialsGrid">
+                <!-- Materials will be loaded based on room type -->
+            </div>
+
+            <div class="material-actions">
+                <button class="btn-apply" onclick="applyMaterials()">
+                    <i class="fas fa-check"></i> Confirm Selection
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Color & Size Customizer Modal -->
+    <div id="customizerModal" class="modal">
+        <div class="modal-content customizer-modal">
+            <span class="close" onclick="closeCustomizer()">&times;</span>
+            <h2><i class="fas fa-palette"></i> Customize Item</h2>
+            
+            <div class="customizer-preview">
+                <div id="itemPreview" class="item-preview"></div>
+                <h3 id="itemName"></h3>
+            </div>
+
+            <div class="customizer-options">
+                <div class="customizer-section">
+                    <h4><i class="fas fa-paint-brush"></i> Color</h4>
+                    <div class="color-palette" id="colorPalette">
+                        <!-- Colors will be loaded dynamically -->
+                    </div>
+                    <input type="color" id="customColor" onchange="applyCustomColor(this.value)">
+                    <label for="customColor">Custom Color</label>
+                </div>
+
+                <div class="customizer-section">
+                    <h4><i class="fas fa-expand-arrows-alt"></i> Size</h4>
+                    <div class="size-sliders">
+                        <div class="slider-group">
+                            <label>Width: <span id="widthValue">100</span>px</label>
+                            <input type="range" id="widthSlider" min="50" max="300" value="100" oninput="updateItemSize()">
+                        </div>
+                        <div class="slider-group">
+                            <label>Height: <span id="heightValue">100</span>px</label>
+                            <input type="range" id="heightSlider" min="50" max="300" value="100" oninput="updateItemSize()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="customizer-section">
+                    <h4><i class="fas fa-sync-alt"></i> Rotation</h4>
+                    <input type="range" id="rotationSlider" min="0" max="360" value="0" oninput="updateItemRotation(this.value)">
+                    <span id="rotationValue">0°</span>
+                </div>
+            </div>
+
+            <div class="customizer-actions">
+                <button class="btn-apply" onclick="applyCustomization()">
+                    <i class="fas fa-check"></i> Apply
+                </button>
+                <button class="btn-delete" onclick="deleteCurrentItem()">
+                    <i class="fas fa-trash"></i> Delete Item
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="about-section">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="about-content">
+                <div class="about-story">
+                    <div class="story-icon">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h3>Interior Design</h3>
+                    <p>Complete space planning, layout design, and 3D visualization of your dream home. We create functional and beautiful spaces tailored to your lifestyle.</p>
+                </div>
+                <div class="about-story">
+                    <div class="story-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3>Custom Furniture</h3>
+                    <p>Bespoke furniture designed and crafted specifically for your space. From beds to wardrobes, we create pieces that fit perfectly.</p>
+                </div>
+                <div class="about-story">
+                    <div class="story-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3>Complete Execution</h3>
+                    <p>End-to-end project management from concept to completion. We handle everything - design, procurement, and installation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>Message us for inquiries and custom orders</p>
+                            <a href="#" id="contact-whatsapp" class="contact-link">Chat Now</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <div>
+                            <h3>Instagram</h3>
+                            <p>Follow us for latest creations</p>
+                            <a href="https://www.instagram.com/vaaranaorigins.byadvis" target="_blank" class="contact-link">@vaaranaorigins.byadvis</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Vaarana Origins. All rights reserved.</p>
+            <p>Handcrafted with love and precision</p>
+        </div>
+    </footer>
+
+    <div id="customizeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCustomize()">&times;</span>
+            <div class="customize-container">
+                <h2><i class="fas fa-palette"></i> Customize Your Piece</h2>
+                <p class="customize-subtitle">Make it uniquely yours</p>
+
+                <div class="product-preview">
+                    <img id="customizeImage" src="" alt="">
+                    <h3 id="customizeName"></h3>
+                </div>
+
+                <!-- Color Selection -->
+                <div class="customization-section">
+                    <h3><i class="fas fa-paint-brush"></i> Select Wood Finish</h3>
+                    <div class="color-options" id="colorOptions">
+                        <!-- Colors will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Size Selection -->
+                <div class="customization-section">
+                    <h3><i class="fas fa-ruler"></i> Select Size</h3>
+                    <div class="size-options" id="sizeOptions">
+                        <!-- Sizes will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="customization-summary">
+                    <h3>Your Customization</h3>
+                    <div class="summary-items">
+                        <div class="summary-item">
+                            <span>Color:</span>
+                            <strong id="selectedColor">-</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Size:</span>
+                            <strong id="selectedSize">-</strong>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Base Price:</span>
+                            <strong id="customizePrice">₹0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="customize-actions">
+                    <button onclick="proceedWithCustomization()" class="btn-proceed">
+                        <i class="fas fa-check"></i> Proceed to Order
+                    </button>
+                    <button onclick="closeCustomize()" class="btn-cancel-custom">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="visual-designer.js"></script>
+</body>
+</html>

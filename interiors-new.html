@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaarana Origins - Complete Home Interior Solutions</title>
+    <link rel="stylesheet" href="interiors-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html" class="home-btn" title="Back to Home">
+                        <i class="fas fa-home"></i>
+                    </a>
+                    <div>
+                        <h1>Vaarana Origins</h1>
+                        <p class="tagline">Design Your Dream Home</p>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#what-we-do">What We Do</a></li>
+                    <li><a href="#why-choose-us">Why Choose Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/vaaranaorigins.byadvis" target="_blank" class="social-btn instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" id="whatsapp-btn" class="social-btn whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Image Carousel -->
+    <section id="home" class="hero-carousel">
+        <div class="carousel-container">
+            <div class="carousel-slide active" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920')">
+                <div class="carousel-overlay"></div>
+            </div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1920')">
+                <div class="carousel-overlay"></div>
+            </div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1615875605825-5eb9bb5d52ac?w=1920')">
+                <div class="carousel-overlay"></div>
+            </div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1920')">
+                <div class="carousel-overlay"></div>
+            </div>
+        </div>
+
+        <div class="hero-content-center">
+            <h1 class="main-heading">Transform Your House Into Your Dream Home</h1>
+            <p class="main-subheading">Complete Interior Design Solutions for Indian Homes</p>
+            <button class="cta-start-design" onclick="startDesign()">
+                <i class="fas fa-pencil-ruler"></i> Start Designing Now
+            </button>
+        </div>
+
+        <!-- Carousel Navigation -->
+        <button class="carousel-nav prev" onclick="changeSlide(-1)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-nav next" onclick="changeSlide(1)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- Carousel Indicators -->
+        <div class="carousel-indicators">
+            <span class="indicator active" onclick="goToSlide(0)"></span>
+            <span class="indicator" onclick="goToSlide(1)"></span>
+            <span class="indicator" onclick="goToSlide(2)"></span>
+            <span class="indicator" onclick="goToSlide(3)"></span>
+        </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section id="what-we-do" class="what-we-do-section">
+        <div class="container">
+            <h2 class="section-title">What We Do</h2>
+            <p class="section-subtitle">Complete end-to-end home interior solutions tailored for Indian homes</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <h3>3D Design Visualization</h3>
+                    <p>See your home come to life with our interactive 3D room designer. Design every room with real dimensions and realistic furniture placement.</p>
+                    <ul class="service-features">
+                        <li>✓ Room-by-room design</li>
+                        <li>✓ Real dimensions input</li>
+                        <li>✓ First-person room view</li>
+                        <li>✓ Instant visualization</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3>Complete Furniture Solutions</h3>
+                    <p>Modular kitchens, wardrobes, bedroom sets, living room furniture - all designed specifically for Indian homes and lifestyles.</p>
+                    <ul class="service-features">
+                        <li>✓ Modular kitchen designs</li>
+                        <li>✓ Custom wardrobes</li>
+                        <li>✓ Space-saving furniture</li>
+                        <li>✓ Premium materials</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3>Interior Design & Execution</h3>
+                    <p>From concept to completion - we handle everything. False ceiling, lighting, flooring, wall treatments, and complete turnkey execution.</p>
+                    <ul class="service-features">
+                        <li>✓ False ceiling designs</li>
+                        <li>✓ Lighting solutions</li>
+                        <li>✓ Flooring & wall treatments</li>
+                        <li>✓ Complete project management</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Material & Color Consultation</h3>
+                    <p>Expert guidance on materials, colors, and finishes. Choose from premium laminates, veneers, solid wood, and modern acrylic finishes.</p>
+                    <ul class="service-features">
+                        <li>✓ Material selection</li>
+                        <li>✓ Color schemes</li>
+                        <li>✓ Finish options</li>
+                        <li>✓ Budget planning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-choose-us" class="why-choose-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Vaarana Origins?</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏠</div>
+                    <h3>Indian Home Experts</h3>
+                    <p>We understand Indian homes, lifestyles, and Vastu principles. Our designs are tailored for Indian families.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">💎</div>
+                    <h3>Premium Quality Materials</h3>
+                    <p>Only ISI certified materials, branded hardware (Hettich, Ebco), and waterproof plywood for durability.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>45-Day Delivery</h3>
+                    <p>Fixed timelines with guaranteed completion. No delays, no excuses. Your home, on time.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎨</div>
+                    <h3>Free Design Service</h3>
+                    <p>Our expert designers work with you to create the perfect design at no extra cost.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Transparent Pricing</h3>
+                    <p>No hidden costs. Get detailed quotations with item-wise breakup before starting.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3>10-Year Warranty</h3>
+                    <p>We stand behind our work with comprehensive warranty on all furniture and fittings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works-section">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Your dream home in 4 simple steps</p>
+
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon"><i class="fas fa-pencil-ruler"></i></div>
+                    <h3>Design Online</h3>
+                    <p>Use our 3D designer to create your rooms, add furniture, and visualize your space</p>
+                </div>
+
+                <div class="step-arrow">→</div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Consult & Refine</h3>
+                    <p>Our designers review your design and help refine it to perfection</p>
+                </div>
+
+                <div class="step-arrow">→</div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3>Get Quote</h3>
+                    <p>Receive detailed quotation with timeline and material specifications</p>
+                </div>
+
+                <div class="step-arrow">→</div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon"><i class="fas fa-home"></i></div>
+                    <h3>Enjoy Your Home</h3>
+                    <p>Sit back while we execute everything. Move into your dream home!</p>
+                </div>
+            </div>
+
+            <div class="cta-center">
+                <button class="cta-start-design large" onclick="startDesign()">
+                    <i class="fas fa-magic"></i> Start Your Dream Home Design
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p>Chat with our design experts</p>
+                    <a href="#" id="contact-whatsapp" class="contact-link">Start Chat</a>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fab fa-instagram"></i>
+                    <h3>Instagram</h3>
+                    <p>See our latest projects</p>
+                    <a href="https://www.instagram.com/vaaranaorigins.byadvis" target="_blank" class="contact-link">Follow Us</a>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fas fa-pencil-ruler"></i>
+                    <h3>Free Design</h3>
+                    <p>Create your room design</p>
+                    <a href="#" onclick="startDesign()" class="contact-link">Start Designing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Vaarana Origins</h3>
+                    <p>Transforming Indian homes with beautiful, functional interior designs.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li>Modular Kitchens</li>
+                        <li>Wardrobes</li>
+                        <li>Living Room</li>
+                        <li>Bedroom Designs</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/vaaranaorigins.byadvis" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" id="footer-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Vaarana Origins. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="interiors-home.js"></script>
+</body>
+</html>

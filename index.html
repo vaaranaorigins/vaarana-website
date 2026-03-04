@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaarana Origins - Home Interiors & Artistic Wooden Creations</title>
+    <link rel="stylesheet" href="landing-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing-container">
+        <!-- Logo Header -->
+        <header class="landing-header">
+            <div class="logo-center">
+                <h1>Vaarana Origins</h1>
+                <p>Transform Your Space with Elegance & Art</p>
+            </div>
+        </header>
+
+        <!-- Split Choice Section -->
+        <div class="split-container">
+            <!-- Left Side - Home Interiors -->
+            <div class="split-side left-side" id="homeInteriors" onclick="goToInteriors()" style="cursor: pointer;">
+                <div class="split-content">
+                    <div class="icon-large">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h2>Home Interiors</h2>
+                    <p>Complete interior design solutions for your dream home</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> 3D Room Designer</li>
+                        <li><i class="fas fa-check"></i> Indian Home Focus</li>
+                        <li><i class="fas fa-check"></i> Expert Consultation</li>
+                        <li><i class="fas fa-check"></i> Complete Execution</li>
+                    </ul>
+                    <button class="choice-btn" onclick="event.stopPropagation(); goToInteriors()">
+                        <i class="fas fa-arrow-right"></i> Explore Interiors
+                    </button>
+                </div>
+                <div class="overlay"></div>
+            </div>
+
+            <!-- Right Side - Wooden Art -->
+            <div class="split-side right-side" id="woodenArt" onclick="goToWoodenArt()" style="cursor: pointer;">
+                <div class="split-content">
+                    <div class="icon-large">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h2>Artistic Wooden Items</h2>
+                    <p>One-of-a-kind handcrafted wooden furniture & art pieces</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-gem"></i> Unique Natural Shapes</li>
+                        <li><i class="fas fa-gem"></i> Custom Sizes & Colors</li>
+                        <li><i class="fas fa-gem"></i> Live Edge Furniture</li>
+                        <li><i class="fas fa-gem"></i> Artistic Showpieces</li>
+                    </ul>
+                    <button class="choice-btn" onclick="event.stopPropagation(); goToWoodenArt()">
+                        <i class="fas fa-arrow-right"></i> Discover Art Pieces
+                    </button>
+                </div>
+                <div class="overlay"></div>
+            </div>
+        </div>
+
+        <!-- Center Divider with OR -->
+        <div class="center-divider">
+            <span>OR</span>
+        </div>
+
+        <!-- Footer -->
+        <footer class="landing-footer">
+            <div class="social-links">
+                <a href="https://www.instagram.com/vaaranaorigins.byadvis" target="_blank" class="social-icon instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" id="whatsapp-landing" class="social-icon whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            <p>&copy; 2025 Vaarana Origins. Crafting beauty, one piece at a time.</p>
+        </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        // Load WhatsApp link
+        const config = loadConfig();
+        document.getElementById('whatsapp-landing').href = `https://wa.me/${config.whatsappNumber}`;
+
+        // Navigation functions
+        function goToInteriors() {
+            window.location.href = 'interiors-new.html';
+        }
+
+        function goToWoodenArt() {
+            window.location.href = 'wooden-art.html';
+        }
+
+        // Enhanced hover effects with button highlighting
+        const leftSide = document.getElementById('homeInteriors');
+        const rightSide = document.getElementById('woodenArt');
+        const leftButton = leftSide.querySelector('.choice-btn');
+        const rightButton = rightSide.querySelector('.choice-btn');
+
+        // LEFT SIDE HOVER
+        leftSide.addEventListener('mouseenter', function() {
+            this.style.flex = '0.6';
+            rightSide.style.flex = '0.4';
+            
+            // STRONG button highlighting
+            leftButton.style.transform = 'translateY(-10px) scale(1.15)';
+            leftButton.style.boxShadow = '0 25px 60px rgba(74, 144, 226, 0.8), 0 0 40px rgba(74, 144, 226, 0.6)';
+            leftButton.style.background = 'linear-gradient(135deg, var(--interior-color), #357ABD)';
+            leftButton.style.color = 'var(--white)';
+            leftButton.style.borderColor = '#90CAF9';
+            leftButton.style.animation = 'buttonPulse 0.6s ease-in-out infinite';
+        });
+
+        leftSide.addEventListener('mouseleave', function() {
+            this.style.flex = '0.5';
+            rightSide.style.flex = '0.5';
+            
+            // Reset button
+            leftButton.style.transform = '';
+            leftButton.style.boxShadow = '';
+            leftButton.style.background = '';
+            leftButton.style.color = '';
+            leftButton.style.borderColor = '';
+            leftButton.style.animation = '';
+        });
+
+        // RIGHT SIDE HOVER
+        rightSide.addEventListener('mouseenter', function() {
+            this.style.flex = '0.6';
+            leftSide.style.flex = '0.4';
+            
+            // STRONG button highlighting
+            rightButton.style.transform = 'translateY(-10px) scale(1.15)';
+            rightButton.style.boxShadow = '0 25px 60px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.6)';
+            rightButton.style.background = 'linear-gradient(135deg, var(--gold), #FFA500)';
+            rightButton.style.color = 'var(--dark)';
+            rightButton.style.borderColor = '#FFE082';
+            rightButton.style.animation = 'buttonPulse 0.6s ease-in-out infinite';
+        });
+
+        rightSide.addEventListener('mouseleave', function() {
+            this.style.flex = '0.5';
+            leftSide.style.flex = '0.5';
+            
+            // Reset button
+            rightButton.style.transform = '';
+            rightButton.style.boxShadow = '';
+            rightButton.style.background = '';
+            rightButton.style.color = '';
+            rightButton.style.borderColor = '';
+            rightButton.style.animation = '';
+        });
+    </script>
+</body>
+</html>

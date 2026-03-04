@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaarana Origins - Handcrafted Wooden Art</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html" class="home-btn" title="Back to Home">
+                        <i class="fas fa-home"></i>
+                    </a>
+                    <div>
+                        <h1>Vaarana Origins</h1>
+                        <p class="tagline">Handcrafted Wooden Artistry</p>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/vaaranaorigins.byadvis" target="_blank" class="instagram-btn">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" id="whatsapp-btn" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>🌳 Where Nature Meets Art 🎨</h2>
+            <p>Each piece is one-of-a-kind, crafted from uniquely shaped trees. <strong>No two pieces are ever the same.</strong></p>
+            <div class="hero-features">
+                <div class="feature-badge">
+                    <i class="fas fa-tree"></i>
+                    <span>100% Natural Shapes</span>
+                </div>
+                <div class="feature-badge">
+                    <i class="fas fa-gem"></i>
+                    <span>Truly Unique</span>
+                </div>
+                <div class="feature-badge">
+                    <i class="fas fa-hammer"></i>
+                    <span>Handcrafted</span>
+                </div>
+            </div>
+            <a href="#gallery" class="cta-btn">✨ Discover One-of-a-Kind Pieces ✨</a>
+        </div>
+    </section>
+
+    <!-- Search & Filter Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="🔍 Search for unique furniture, tables, lighting, décor..." onkeyup="searchProducts()">
+                </div>
+                <div class="category-filters" id="categoryFilters">
+                    <button class="category-btn active" onclick="filterCategory('all')">All Items</button>
+                    <!-- Category buttons will be added dynamically -->
+                </div>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">One-of-a-Kind Creations</h2>
+            <p class="section-subtitle">Each piece is unique. Once sold, it can never be replicated.</p>
+            
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Products will be loaded here dynamically -->
+            </div>
+            
+            <div id="noResults" class="no-results" style="display: none;">
+                <i class="fas fa-search"></i>
+                <p>No items found matching your search.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">The Art of Preserving Nature's Form</h2>
+            <div class="about-content">
+                <div class="about-story">
+                    <div class="story-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h3>Every Tree Tells a Story</h3>
+                    <p>We source trees with distinctive natural shapes, curves, and character. Each tree's unique form inspires what it becomes – a coffee table, a shelf, a lighting fixture, or a sculptural piece.</p>
+                </div>
+                <div class="about-story">
+                    <div class="story-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3>Handcrafted with Respect</h3>
+                    <p>We don't force wood into shapes. Instead, we work with what nature provides, preserving the organic curves, live edges, and natural grain patterns that make each piece truly one-of-a-kind.</p>
+                </div>
+                <div class="about-story">
+                    <div class="story-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Exclusive & Unique</h3>
+                    <p>When you purchase a piece from Vaarana Origins, you're getting something that will never be replicated. Each creation is a collaboration between nature and craftsmanship.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>Message us for inquiries and custom orders</p>
+                            <a href="#" id="contact-whatsapp" class="contact-link">Chat Now</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <div>
+                            <h3>Instagram</h3>
+                            <p>Follow us for latest creations</p>
+                            <a href="https://www.instagram.com/vaaranaorigins.byadvis" target="_blank" class="contact-link">@vaaranaorigins.byadvis</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Vaarana Origins. All rights reserved.</p>
+            <p>Handcrafted with love and precision</p>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDescription"></p>
+                    <div class="price-section">
+                        <span class="price" id="modalPrice"></span>
+                    </div>
+                    <div class="modal-actions">
+                        <button id="whatsappInquiry" class="btn-primary">
+                            <i class="fab fa-whatsapp"></i> Inquire on WhatsApp
+                        </button>
+                        <button id="customizeProduct" class="btn-customize">
+                            <i class="fas fa-palette"></i> Customize & Buy
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customization Modal -->
+    <div id="customizeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCustomize()">&times;</span>
+            <div class="customize-container">
+                <h2><i class="fas fa-palette"></i> Customize Your Piece</h2>
+                <p class="customize-subtitle">Make it uniquely yours</p>
+
+                <div class="product-preview">
+                    <img id="customizeImage" src="" alt="">
+                    <h3 id="customizeName"></h3>
+                </div>
+
+                <!-- Color Selection -->
+                <div class="customization-section">
+                    <h3><i class="fas fa-paint-brush"></i> Select Wood Finish</h3>
+                    <div class="color-options" id="colorOptions">
+                        <!-- Colors will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Size Selection -->
+                <div class="customization-section">
+                    <h3><i class="fas fa-ruler"></i> Select Size</h3>
+                    <div class="size-options" id="sizeOptions">
+                        <!-- Sizes will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="customization-summary">
+                    <h3>Your Customization</h3>
+                    <div class="summary-items">
+                        <div class="summary-item">
+                            <span>Color:</span>
+                            <strong id="selectedColor">-</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Size:</span>
+                            <strong id="selectedSize">-</strong>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Base Price:</span>
+                            <strong id="customizePrice">₹0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="customize-actions">
+                    <button onclick="proceedWithCustomization()" class="btn-proceed">
+                        <i class="fas fa-check"></i> Proceed to Order
+                    </button>
+                    <button onclick="closeCustomize()" class="btn-cancel-custom">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
